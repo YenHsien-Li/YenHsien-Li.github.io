@@ -1,55 +1,265 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <title>Martin's page</title>
-    <script>
-    function myFunction() {
-      document.getElementById("demo").innerHTML = "Paragraph changed.";
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>李彥賢｜工作履歷</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --accent: #2f80ed;
+      --text: #1f2933;
+      --muted: #52606d;
     }
-    </script>
-  </head>
 
-  <body style="background-color:powderblue;">
+    * {
+      box-sizing: border-box;
+    }
 
-    <h1>A Web Page</h1>
-    <h1 style="font-size:60px;">Heading 1</h1>
-    <h1>This is heading 1</h1>
-    <h2>This is heading 2</h2>
-    <h3>This is heading 3</h3>
-    <p id="demo">A Paragraph</p>
-    <button type="button" onclick="myFunction()">Try it</button>
-    <br>
-    <a href="https://www.w3schools.com">Visit W3Schools</a>
-    <br>
-    <hr>
-    <!-- Write your comments here -->
-    <img src="test.png" alt="test image">
-    
-    <pre>
-      My Bonnie lies over the ocean.
-    
-      My Bonnie lies over the sea.
-    
-      My Bonnie lies over the ocean.
-    
-      Oh, bring back my Bonnie to me.
-    </pre>
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
 
-    <h1 style="background-color:rgb(124, 192, 46);">This is a heading</h1>
-    <p style="background-color:rgb(134, 115, 168);">This is a paragraph.</p>
-    <b>This text is bold</b>
-    <strong>This text is important!</strong>
-    <ins> test </ins>
+    header {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: #fff;
+      padding: 48px 24px 32px;
+      text-align: center;
+    }
 
-    <blockquote cite="http://www.worldwildlife.org/who/index.html">
-      For 50 years, WWF has been protecting the future of nature.
-      The world's leading conservation organization,
-      WWF works in 100 countries and is supported by
-      1.2 million members in the United States and
-      close to 5 million globally.
-      </blockquote>
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 36px;
+      letter-spacing: 1px;
+    }
 
-      <p>WWF's goal is to: <q>Build a future where people live in harmony with nature.</q></p>
+    header p {
+      margin: 4px 0;
+      color: rgba(255, 255, 255, 0.85);
+    }
 
-  </body>
+    .container {
+      max-width: 960px;
+      margin: -32px auto 48px;
+      padding: 0 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(31, 41, 51, 0.08);
+      padding: 24px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      margin: 0 0 12px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title span {
+      display: inline-block;
+      width: 8px;
+      height: 24px;
+      background: var(--accent);
+      border-radius: 4px;
+    }
+
+    .summary {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .list li + li {
+      margin-top: 12px;
+    }
+
+    .role {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-weight: 600;
+    }
+
+    .role .time {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 20px;
+      background: #e9f2ff;
+      color: var(--accent);
+      font-size: 13px;
+      margin: 6px 6px 0 0;
+      white-space: nowrap;
+    }
+
+    .bullets {
+      margin: 8px 0 0 16px;
+      color: var(--muted);
+    }
+
+    .contact {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: var(--muted);
+    }
+
+    .contact a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    @media (max-width: 820px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      header h1 {
+        font-size: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>李彥賢｜後端工程師</h1>
+    <p>新北市｜專注於後端架構、資料庫設計與自動化工具開發</p>
+    <p>求職目標：成為能獨立承接產品需求並推動交付的工程師</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2 class="section-title"><span></span>專業摘要</h2>
+      <p class="summary">
+        具 3 年後端開發經驗，熟悉 RESTful API、排程與資料庫規劃。能獨立從需求拆解到上線，習慣撰寫自動化工具提升團隊效率，並維護清晰的文件與測試。
+      </p>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h2 class="section-title"><span></span>工作經驗</h2>
+        <ul class="list">
+          <li>
+            <div class="role">
+              <div>後端工程師｜ABC 科技</div>
+              <div class="time">2022 / 01 – 現在</div>
+            </div>
+            <ul class="bullets">
+              <li>設計並實作會員與訂單服務 API，月活 50k 使用者，透過快取優化縮短 35% 延遲。</li>
+              <li>建立排程服務處理批次對帳、發票寄送與報表輸出，提升營運自動化程度。</li>
+              <li>導入 CI/CD 與自動化測試流程，將平均部署時間從 30 分鐘降至 10 分鐘。</li>
+            </ul>
+          </li>
+          <li>
+            <div class="role">
+              <div>軟體工程師｜XYZ 數位</div>
+              <div class="time">2020 / 07 – 2021 / 12</div>
+            </div>
+            <ul class="bullets">
+              <li>負責官網與行銷活動後端，整合第三方金流與簡訊平台，支撐 3 萬筆訂單。</li>
+              <li>撰寫資料同步與備份腳本，提升資料可靠度並縮短回復時間。</li>
+              <li>與前端協作調整 API 介面，降低前端處理邏輯並改善載入體驗。</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title"><span></span>技能</h2>
+        <div>
+          <div class="tag">Python / Node.js</div>
+          <div class="tag">RESTful API</div>
+          <div class="tag">PostgreSQL / MySQL</div>
+          <div class="tag">Redis / 快取</div>
+          <div class="tag">Docker</div>
+          <div class="tag">Git / CI/CD</div>
+          <div class="tag">Linux / Shell</div>
+        </div>
+      </section>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <h2 class="section-title"><span></span>專案 / 成就</h2>
+        <ul class="list">
+          <li>
+            <div class="role">
+              <div>訂單對帳自動化工具</div>
+              <div class="time">2023</div>
+            </div>
+            <ul class="bullets">
+              <li>使用 Python 排程串接 ERP 與金流 API，自動比對交易紀錄並產出每日報表。</li>
+              <li>以 Slack Webhook 推播異常事件，縮短財務處理時間 50%。</li>
+            </ul>
+          </li>
+          <li>
+            <div class="role">
+              <div>行銷頁面與 API 整合</div>
+              <div class="time">2021</div>
+            </div>
+            <ul class="bullets">
+              <li>協助企劃完成跨部門活動，建立後端 API 與資料存取，確保流量高峰穩定。</li>
+              <li>導入雲端 CDN 與快取策略，提升頁面載入速度，降低伺服器負載 25%。</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title"><span></span>學歷與證照</h2>
+        <ul class="list">
+          <li>
+            <div class="role">
+              <div>資訊工程學系｜國立範例大學</div>
+              <div class="time">2016 – 2020</div>
+            </div>
+            <p class="summary">主修軟體工程與資料庫系統，參與畢業專題以 Flask 開發社群平台。</p>
+          </li>
+          <li>
+            <div class="role">
+              <div>AWS Certified Cloud Practitioner</div>
+              <div class="time">2023</div>
+            </div>
+            <p class="summary">具基礎雲端架構與成本優化概念，可與團隊討論雲端方案。</p>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2 class="section-title"><span></span>聯絡資訊</h2>
+      <div class="contact">
+        <div>📧 Email：<a href="mailto:martin.li@example.com">martin.li@example.com</a></div>
+        <div>🔗 GitHub：<a href="https://github.com/YenHsien-Li" target="_blank" rel="noopener">YenHsien-Li</a></div>
+        <div>📞 Phone：0912-345-678</div>
+      </div>
+    </section>
+  </main>
+</body>
 </html>
